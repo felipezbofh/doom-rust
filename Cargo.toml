@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/wad_loader",
+    "crates/doom_sim",
+    "crates/gpu_renderer",
+    "crates/audio_engine",
+    "crates/input_layer",
+    "crates/doom_app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+
+[workspace.dependencies]
+wgpu = "24"
+winit = "0.30"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+glam = "0.29"
+earcutr = "0.4"
+image = { version = "0.25", default-features = false, features = ["png"] }
+gilrs = "0.11"
+cpal = "0.15"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+serde_json = "1"
+dirs = "5"
+log = "0.4"
+env_logger = "0.11"
+anyhow = "1"
+thiserror = "2"
+wad_loader = { path = "crates/wad_loader" }
+doom_sim = { path = "crates/doom_sim" }
+gpu_renderer = { path = "crates/gpu_renderer" }
+audio_engine = { path = "crates/audio_engine" }
+input_layer = { path = "crates/input_layer" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

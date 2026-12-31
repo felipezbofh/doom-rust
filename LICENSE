@@ -1,0 +1,19 @@
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+ 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+This project (`doom-rs`) is distributed under the GNU General Public License,
+version 2 or (at your option) any later version (GPL-2.0-or-later), consistent
+with the licensing of the `id-software/DOOM` reference engine semantics
+(commit `a77dfb96cb91780ca334d0d4cfd86957558007e0`).
+
+Full text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+Open-licensed IWAD assets from `freedoom/freedoom` (v0.13.0, commit
+`cfb8644b1a8dc7d7d2177e6a892ccaa2922bdaae`) are NOT bundled in source control
+and are fetched separately under their own BSD-3-Clause license; see
+`THIRD_PARTY_NOTICES.md` and `assets/freedoom/COPYING.txt`.

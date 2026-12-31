@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            install_deps: true
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            install_deps: false
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            install_deps: false
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Install Linux audio/input/graphics deps
+        if: matrix.install_deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev libudev-dev libxkbcommon-dev \
+            libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev \
+            libvulkan-dev mesa-vulkan-drivers pkg-config
+      - name: Fetch Freedoom v0.13.0 IWADs (Unix)
+        if: runner.os != 'Windows'
+        run: bash scripts/fetch_freedoom.sh
+      - name: Fetch Freedoom v0.13.0 IWADs (Windows)
+        if: runner.os == 'Windows'
+        run: pwsh -File scripts/fetch_freedoom.ps1
+      - name: Build
+        run: cargo build --workspace --release --target ${{ matrix.target }}
+      - name: Test
+        run: cargo test --workspace --target ${{ matrix.target }}
+
+  check-raspberry-pi-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-gnu
+      - name: Install ARM64 cross toolchain and dev libs
+        run: |
+          sudo dpkg --add-architecture arm64
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-aarch64-linux-gnu libc6-dev-arm64-cross pkg-config \
+            libasound2-dev:arm64 libudev-dev:arm64
+      - name: Cross-check ARM64 (Raspberry Pi 4/5)
+        env:
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+          PKG_CONFIG_ALLOW_CROSS: "1"
+          PKG_CONFIG_PATH: /usr/lib/aarch64-linux-gnu/pkgconfig
+        run: cargo check --workspace --target aarch64-unknown-linux-gnu

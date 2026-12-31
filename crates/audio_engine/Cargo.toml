@@ -1,0 +1,10 @@
+[package]
+name = "audio_engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wad_loader.workspace = true
+cpal.workspace = true
+log.workspace = true

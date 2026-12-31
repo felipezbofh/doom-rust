@@ -1,0 +1,6 @@
+/target
+/assets/freedoom/*.zip
+/assets/freedoom/freedoom-0.13.0-CHECKSUM
+*.sav
+.DS_Store
+GAME_SPEC.md

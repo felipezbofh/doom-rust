@@ -1,0 +1,23 @@
+[package]
+name = "doom_app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "doom-rs"
+path = "src/main.rs"
+
+[dependencies]
+wad_loader.workspace = true
+doom_sim.workspace = true
+gpu_renderer.workspace = true
+audio_engine.workspace = true
+input_layer.workspace = true
+winit.workspace = true
+clap.workspace = true
+image.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger.workspace = true
+dirs.workspace = true
