@@ -40,7 +40,7 @@ try {
     if ($ActualHash -ne $ExpectedHash) {
         throw "Checksum mismatch! Expected $ExpectedHash, got $ActualHash"
     }
-    Write-Host "Checksum verified ($Algo: $ActualHash)."
+    Write-Host "Checksum verified (${Algo}: $ActualHash)."
 
     $ExtractDir = Join-Path $TmpDir "extracted"
     Expand-Archive -Path $ZipPath -DestinationPath $ExtractDir -Force
